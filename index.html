@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Selbsthemmungs-Rechner</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+    }
+    h2 {
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: bold;
+    }
+    .yes {
+      background-color: #d4edda;
+      color: #155724;
+    }
+    .no {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Selbsthemmungs-Rechner</h2>
+
+<label>Steigung (mm):</label>
+<input type="number" id="lead" placeholder="z. B. 10">
+
+<label>Durchmesser (mm):</label>
+<input type="number" id="diameter" placeholder="z. B. 20">
+
+<label>Reibwert μ:</label>
+<input type="number" step="0.01" id="friction" placeholder="z. B. 0.1">
+
+<button onclick="calculate()">Berechnen</button>
+
+<div id="output" class="result" style="display:none;"></div>
+
+<script>
+function calculate() {
+  let lead = parseFloat(document.getElementById("lead").value);
+  let diameter = parseFloat(document.getElementById("diameter").value);
+  let mu = parseFloat(document.getElementById("friction").value);
+
+  if (!lead || !diameter || !mu) {
+    alert("Bitte alle Felder ausfüllen!");
+    return;
+  }
+
+  // Steigungswinkel λ berechnen
+  let lambda = Math.atan(lead / (Math.PI * diameter));
+
+  // Reibungswinkel φ berechnen
+  let phi = Math.atan(mu);
+
+  let output = document.getElementById("output");
+
+  if (phi > lambda) {
+    output.style.display = "block";
+    output.className = "result yes";
+    output.innerHTML = "✅ Selbsthemmend";
+  } else {
+    output.style.display = "block";
+    output.className = "result no";
+    output.innerHTML = "❌ Nicht selbsthemmend";
+  }
+}
+</script>
+
+</body>
+</html>
